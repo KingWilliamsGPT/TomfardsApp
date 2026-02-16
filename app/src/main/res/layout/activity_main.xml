@@ -23,70 +23,70 @@
             android:id="@+id/btnPage1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 1"/>
 
         <Button
             android:id="@+id/btnPage2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 2"/>
 
         <Button
             android:id="@+id/btnPage3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 3"/>
 
         <Button
             android:id="@+id/btnPage4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 4"/>
 
         <Button
             android:id="@+id/btnPage5"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 5 - Calculator"/>
 
         <Button
             android:id="@+id/btnPage6"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 6 - Social Login"/>
 
         <Button
             android:id="@+id/btnPage7"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 7 - Student Login"/>
 
         <Button
             android:id="@+id/btnPage8"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 8 - Check Boxes"/>
 
         <Button
             android:id="@+id/btnPage9"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
-            android:text="SCREEN 9 - Notes"/>
+            android:backgroundTint="@color/black"
+            android:text="SCREEN 9 - Alarms"/>
 
         <Button
             android:id="@+id/btnPage10"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/green"
+            android:backgroundTint="@color/black"
             android:text="SCREEN 10 - My Location"/>
 
     </LinearLayout>

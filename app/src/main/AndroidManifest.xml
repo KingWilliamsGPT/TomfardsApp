@@ -40,11 +40,11 @@
         <activity android:name=".Page8Activity" />
         <activity android:name=".Page9Activity"/>
         <activity android:name=".Page10Activity"/>
-        <activity android:name=".AddNoteActivity"/>
-        <activity android:name=".NoteDetailActivity"/>
+        <activity android:name=".AddAlarmActivity"/>
+        <activity android:name=".AlarmDetailActivity"/>
 
         <provider
-            android:name=".NoteProvider"
+            android:name=".AlarmProvider"
             android:authorities="com.example.touchbro.provider"
             android:exported="false"/>
 

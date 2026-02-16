@@ -9,7 +9,7 @@
         android:id="@+id/searchBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Search notes..."
+        android:hint="Search alarms..."
         android:padding="12dp"
         android:layout_alignParentTop="true"/>
 
@@ -20,21 +20,21 @@
         android:layout_height="match_parent"
         android:layout_below="@id/searchBar"
         android:gravity="center"
-        android:text="No notes available"
+        android:text="No alarms available"
         android:textSize="18sp"
         android:visibility="gone"/>
 
-    <!-- RecyclerView for notes list -->
+    <!-- RecyclerView for alarms list -->
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/noteRecycler"
+        android:id="@+id/alarmRecycler"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/searchBar"
         android:padding="8dp"/>
 
-    <!-- Floating button to add new note -->
+    <!-- Floating button to add new alarm -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAddNote"
+        android:id="@+id/fabAddAlarm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"

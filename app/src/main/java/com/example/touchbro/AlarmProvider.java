@@ -10,25 +10,25 @@ import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class NoteProvider extends ContentProvider {
+public class AlarmProvider extends ContentProvider {
 
     public static final String AUTHORITY = "com.example.touchbro.provider";
-    public static final Uri CONTENT_URI = Uri.parse("content://" + AUTHORITY + "/notes");
+    public static final Uri CONTENT_URI = Uri.parse("content://" + AUTHORITY + "/alarms");
 
-    private static final int NOTES = 1;
-    private static final int NOTE_ID = 2;
+    private static final int ALARMS = 1;
+    private static final int ALARM_ID = 2;
 
     private static final UriMatcher uriMatcher = new UriMatcher(UriMatcher.NO_MATCH);
     static {
-        uriMatcher.addURI(AUTHORITY, "notes", NOTES);
-        uriMatcher.addURI(AUTHORITY, "notes/#", NOTE_ID);
+        uriMatcher.addURI(AUTHORITY, "alarms", ALARMS);
+        uriMatcher.addURI(AUTHORITY, "alarms/#", ALARM_ID);
     }
 
-    private NoteDBHelper dbHelper;
+    private AlarmDBHelper dbHelper;
 
     @Override
     public boolean onCreate() {
-        dbHelper = new NoteDBHelper(getContext());
+        dbHelper = new AlarmDBHelper(getContext());
         return true;
     }
 
@@ -40,12 +40,12 @@ public class NoteProvider extends ContentProvider {
         Cursor cursor;
 
         switch (uriMatcher.match(uri)) {
-            case NOTES:
-                cursor = db.query("notes", projection, selection, selectionArgs, null, null, sortOrder);
+            case ALARMS:
+                cursor = db.query("alarms", projection, selection, selectionArgs, null, null, sortOrder);
                 break;
-            case NOTE_ID:
+            case ALARM_ID:
                 String id = uri.getLastPathSegment();
-                cursor = db.query("notes", projection, "id=?", new String[]{id}, null, null, sortOrder);
+                cursor = db.query("alarms", projection, "id=?", new String[]{id}, null, null, sortOrder);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
@@ -60,12 +60,12 @@ public class NoteProvider extends ContentProvider {
     @Nullable
     @Override
     public Uri insert(@NonNull Uri uri, @Nullable ContentValues values) {
-        if (uriMatcher.match(uri) != NOTES) {
+        if (uriMatcher.match(uri) != ALARMS) {
             throw new IllegalArgumentException("Invalid URI for insert: " + uri);
         }
 
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-        long id = db.insert("notes", null, values);
+        long id = db.insert("alarms", null, values);
 
         if (id != -1 && getContext() != null) {
             getContext().getContentResolver().notifyChange(uri, null);
@@ -81,12 +81,12 @@ public class NoteProvider extends ContentProvider {
         int rowsUpdated;
 
         switch (uriMatcher.match(uri)) {
-            case NOTE_ID:
+            case ALARM_ID:
                 String id = uri.getLastPathSegment();
-                rowsUpdated = db.update("notes", values, "id=?", new String[]{id});
+                rowsUpdated = db.update("alarms", values, "id=?", new String[]{id});
                 break;
-            case NOTES:
-                rowsUpdated = db.update("notes", values, selection, selectionArgs);
+            case ALARMS:
+                rowsUpdated = db.update("alarms", values, selection, selectionArgs);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
@@ -104,12 +104,12 @@ public class NoteProvider extends ContentProvider {
         int rowsDeleted;
 
         switch (uriMatcher.match(uri)) {
-            case NOTE_ID:
+            case ALARM_ID:
                 String id = uri.getLastPathSegment();
-                rowsDeleted = db.delete("notes", "id=?", new String[]{id});
+                rowsDeleted = db.delete("alarms", "id=?", new String[]{id});
                 break;
-            case NOTES:
-                rowsDeleted = db.delete("notes", selection, selectionArgs);
+            case ALARMS:
+                rowsDeleted = db.delete("alarms", selection, selectionArgs);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
@@ -125,10 +125,10 @@ public class NoteProvider extends ContentProvider {
     @Override
     public String getType(@NonNull Uri uri) {
         switch (uriMatcher.match(uri)) {
-            case NOTES:
-                return "vnd.android.cursor.dir/vnd." + AUTHORITY + ".notes";
-            case NOTE_ID:
-                return "vnd.android.cursor.item/vnd." + AUTHORITY + ".notes";
+            case ALARMS:
+                return "vnd.android.cursor.dir/vnd." + AUTHORITY + ".alarms";
+            case ALARM_ID:
+                return "vnd.android.cursor.item/vnd." + AUTHORITY + ".alarms";
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
         }

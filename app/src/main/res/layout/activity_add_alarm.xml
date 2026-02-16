@@ -10,26 +10,33 @@
         android:layout_height="wrap_content">
 
         <EditText
-            android:id="@+id/etNoteTitle"
+            android:id="@+id/etAlarmLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Title"
+            android:hint="Alarm Label (e.g. Wake Up)"
             android:textSize="18sp"/>
 
         <EditText
-            android:id="@+id/etNoteContent"
+            android:id="@+id/etAlarmTime"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:hint="Write your note here..."
-            android:gravity="top"
-            android:inputType="textMultiLine"
+            android:layout_height="wrap_content"
+            android:hint="Time (e.g. 07:30 AM)"
+            android:textSize="18sp"
+            android:layout_marginTop="12dp"/>
+
+        <CheckBox
+            android:id="@+id/cbAlarmEnabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enabled"
+            android:checked="true"
             android:layout_marginTop="12dp"/>
 
         <Button
-            android:id="@+id/btnSubmitNote"
+            android:id="@+id/btnSubmitAlarm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add Note"
+            android:text="Add Alarm"
             android:layout_marginTop="16dp"/>
     </LinearLayout>
 </ScrollView>

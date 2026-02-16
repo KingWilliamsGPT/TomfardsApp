@@ -9,23 +9,29 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <TextView android:id="@+id/tvDetailTitle"
+        <TextView android:id="@+id/tvDetailLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="22sp"
             android:textStyle="bold"/>
 
-        <TextView android:id="@+id/tvDetailContent"
+        <TextView android:id="@+id/tvDetailTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp"/>
+            android:textSize="18sp"
+            android:layout_marginTop="12dp"/>
+
+        <TextView android:id="@+id/tvDetailEnabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:layout_marginTop="8dp"/>
 
         <Button
-            android:id="@+id/btnEditNote"
+            android:id="@+id/btnEditAlarm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Edit Note"
+            android:text="Edit Alarm"
             android:layout_marginTop="24dp"/>
 
     </LinearLayout>

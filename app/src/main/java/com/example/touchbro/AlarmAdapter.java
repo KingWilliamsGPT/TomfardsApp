@@ -10,14 +10,14 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.ViewHolder> {
+public class AlarmAdapter extends RecyclerView.Adapter<AlarmAdapter.ViewHolder> {
 
-    private ArrayList<Note> notes;
+    private ArrayList<Alarm> alarms;
     private Context context;
 
-    public NoteAdapter(Context context, ArrayList<Note> notes){
+    public AlarmAdapter(Context context, ArrayList<Alarm> alarms){
         this.context = context;
-        this.notes = notes;
+        this.alarms = alarms;
     }
 
     @NonNull
@@ -29,22 +29,21 @@ public class NoteAdapter extends RecyclerView.Adapter<NoteAdapter.ViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position){
-        Note n = notes.get(position);
-        holder.tv1.setText(n.title);
-        // Show a preview of content (first 50 chars)
-        String preview = n.content.length() > 50 ? n.content.substring(0, 50) + "..." : n.content;
-        holder.tv2.setText(preview);
+        Alarm a = alarms.get(position);
+        holder.tv1.setText(a.time);
+        String status = a.enabled == 1 ? "Enabled" : "Disabled";
+        holder.tv2.setText(a.label + " - " + status);
 
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, NoteDetailActivity.class);
-            intent.putExtra("noteId", n.id);
+            Intent intent = new Intent(context, AlarmDetailActivity.class);
+            intent.putExtra("alarmId", a.id);
             context.startActivity(intent);
         });
     }
 
     @Override
     public int getItemCount(){
-        return notes.size();
+        return alarms.size();
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {

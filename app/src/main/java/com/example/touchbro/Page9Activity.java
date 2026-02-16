@@ -19,8 +19,8 @@ import java.util.ArrayList;
 public class Page9Activity extends AppCompatActivity {
 
     RecyclerView recyclerView;
-    NoteAdapter adapter;
-    ArrayList<Note> noteList;
+    AlarmAdapter adapter;
+    ArrayList<Alarm> alarmList;
     EditText searchBar;
     FloatingActionButton fab;
     TextView tvEmpty;
@@ -29,44 +29,44 @@ public class Page9Activity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_page9);
-        setTitle("Page 9 - Notes");
+        setTitle("SCREEN 9 - Alarms");
 
-        recyclerView = findViewById(R.id.noteRecycler);
+        recyclerView = findViewById(R.id.alarmRecycler);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         searchBar = findViewById(R.id.searchBar);
-        fab = findViewById(R.id.fabAddNote);
+        fab = findViewById(R.id.fabAddAlarm);
         tvEmpty = findViewById(R.id.tvEmpty);
 
-        noteList = new ArrayList<>();
-        loadNotes("");
+        alarmList = new ArrayList<>();
+        loadAlarms("");
 
-        adapter = new NoteAdapter(this, noteList);
+        adapter = new AlarmAdapter(this, alarmList);
         recyclerView.setAdapter(adapter);
 
         searchBar.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after){}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count){}
             @Override public void afterTextChanged(Editable s){
-                loadNotes(s.toString());
+                loadAlarms(s.toString());
                 adapter.notifyDataSetChanged();
             }
         });
 
         fab.setOnClickListener(v -> {
-            Intent intent = new Intent(Page9Activity.this, AddNoteActivity.class);
+            Intent intent = new Intent(Page9Activity.this, AddAlarmActivity.class);
             startActivity(intent);
         });
     }
 
-    private void loadNotes(String query){
-        noteList.clear();
+    private void loadAlarms(String query){
+        alarmList.clear();
         ContentResolver resolver = getContentResolver();
-        Uri uri = NoteProvider.CONTENT_URI;
+        Uri uri = AlarmProvider.CONTENT_URI;
         String selection = null;
         String[] selectionArgs = null;
 
         if(!query.isEmpty()){
-            selection = "title LIKE ? OR content LIKE ?";
+            selection = "label LIKE ? OR time LIKE ?";
             selectionArgs = new String[]{"%" + query + "%", "%" + query + "%"};
         }
 
@@ -74,17 +74,18 @@ public class Page9Activity extends AppCompatActivity {
 
         if(cursor != null){
             while(cursor.moveToNext()){
-                noteList.add(new Note(
+                alarmList.add(new Alarm(
                         cursor.getInt(cursor.getColumnIndexOrThrow("id")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("title")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("content"))
+                        cursor.getString(cursor.getColumnIndexOrThrow("label")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("time")),
+                        cursor.getInt(cursor.getColumnIndexOrThrow("enabled"))
                 ));
             }
             cursor.close();
         }
 
-        // Show or hide "No notes" message
-        if(noteList.isEmpty()){
+        // Show or hide "No alarms" message
+        if(alarmList.isEmpty()){
             tvEmpty.setVisibility(View.VISIBLE);
             recyclerView.setVisibility(View.GONE);
         } else {
@@ -96,7 +97,7 @@ public class Page9Activity extends AppCompatActivity {
     @Override
     protected void onResume(){
         super.onResume();
-        loadNotes(searchBar.getText().toString());
+        loadAlarms(searchBar.getText().toString());
         adapter.notifyDataSetChanged();
     }
 }
